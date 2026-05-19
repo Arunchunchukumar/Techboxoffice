@@ -1,0 +1,211 @@
+Build a full-stack website called TechBoxOffice.
+
+TechBoxOffice is a Gen Z, tech-savvy streaming-style platform that hosts original animated/cinematic tech shows, trailers, movies, series, seasons, and episodes.
+
+STYLE:
+Use a futuristic blue theme. Dark navy background, electric blue accents, cyan gradients, glassmorphism cards, smooth hover animations, modern fonts, rounded corners, and a premium tech-media feel. The vibe should be Netflix + Apple TV + tech startup.
+
+MAIN FEATURES:
+1. Home page
+- Hero section with title: TechBoxOffice
+- Tagline: “Where tech stories become cinema.”
+- Big featured trailer section
+- Sections for:
+  - Featured Trailers
+  - Trending Series
+  - Movies
+  - Coming Soon
+  - Latest Episodes
+
+2. Browse page
+- Filter by:
+  - Movies
+  - Series
+  - Trailers
+  - Coming Soon
+- Search bar for titles
+
+3. Series page
+Each series should have:
+- Title
+- Poster/banner image
+- Description
+- Trailer video
+- Genre
+- Release status
+- Seasons section
+
+4. Season structure
+Each series can have:
+- Season 1
+- Season 2
+- Season 3, etc.
+
+Each season should have:
+- Season title
+- Season number
+- Season description
+- Episodes list
+
+5. Episode structure
+Each episode should have:
+- Episode number
+- Episode title
+- Episode description
+- Video upload
+- Thumbnail
+- Duration
+- Release date
+
+6. Movie page
+Each movie should have:
+- Title
+- Description
+- Trailer video
+- Full video
+- Poster image
+- Release date
+
+7. Trailer section
+Create a dedicated trailer page where all uploaded trailers appear.
+Each trailer card should show:
+- Thumbnail
+- Title
+- Type: Movie / Series / Episode
+- Short description
+- Play button
+
+8. Admin dashboard
+Create an admin-only dashboard to upload and manage content.
+
+Admin can:
+- Add new movie
+- Add new series
+- Add season to a series
+- Add episode to a season
+- Upload trailer video
+- Upload full video
+- Upload thumbnails/posters
+- Add descriptions
+- Edit/delete content
+
+9. Video upload functionality
+Implement video upload so uploaded videos appear on the site.
+Use local file storage for now because this is a Replit MVP.
+Store uploaded videos in an uploads/videos folder.
+Store uploaded images in uploads/images folder.
+Save metadata in database.
+
+10. Authentication
+Create:
+- Guest mode: users can browse trailers, series, movies, and episode pages.
+- Admin login: only admin can upload/edit/delete content.
+
+For now use simple dummy admin credentials:
+email: admin@techboxoffice.com
+password: admin123
+
+11. Subscription section
+Create a dummy subscription page with three plans:
+- Free
+  - Watch trailers
+  - Browse shows
+- Pro
+  - Watch full episodes
+  - Early access
+- Studio
+  - Behind-the-scenes
+  - Creator access
+
+No real payment integration yet. Add “Coming Soon” buttons.
+
+12. Database
+Use SQLite or PostgreSQL.
+
+Create models/tables:
+User
+- id
+- email
+- password
+- role
+
+Content
+- id
+- type: movie / series
+- title
+- description
+- posterUrl
+- trailerUrl
+- fullVideoUrl
+- status
+- genre
+- createdAt
+
+Season
+- id
+- seriesId
+- seasonNumber
+- title
+- description
+
+Episode
+- id
+- seasonId
+- episodeNumber
+- title
+- description
+- thumbnailUrl
+- videoUrl
+- duration
+- releaseDate
+
+13. UI pages
+Create these routes:
+/
+ /browse
+ /trailers
+ /series/:id
+ /series/:id/season/:seasonId
+ /episode/:id
+ /movies/:id
+ /subscriptions
+ /login
+ /admin
+
+14. Tech stack
+Use:
+- React frontend
+- Node.js + Express backend
+- SQLite database
+- Multer for video/image uploads
+- Tailwind CSS for styling
+
+15. Important design details
+- Blue gradient hero background
+- Cards with glass effect
+- Video cards with hover zoom
+- “Play Trailer” buttons
+- Admin upload forms should be clean and simple
+- Guest users should never see upload buttons
+- Admin should see “Add Content” and “Manage” buttons
+
+16. Seed sample content
+Add sample shows:
+- “Startup House”
+- “Sam: Building the Future”
+- “Airbed”
+- “Beta Town”
+
+Add sample categories:
+- AI
+- Founder Stories
+- Startup Comedy
+- Future Tech
+- Animated Series
+
+17. Final requirement
+Make the website fully runnable in Replit.
+Include clear instructions in README:
+- how to run
+- admin login credentials
+- where uploaded files are stored
